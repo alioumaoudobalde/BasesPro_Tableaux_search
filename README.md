@@ -16,13 +16,15 @@ Ce projet est fait pour t’aider à apprendre, t’entraîner et partager avec 
 ## 📂 Structure du projet
 
 ```
-📁 Projet-Tableaux/
+📁 TABCORCODE/
 │
-├── index.html        → Page principale (exercices + corrections)
-├── styles.css        → Design du site (couleurs, polices, responsive…)
-├── script.js         → Interactivité (modales, corrections cachées…)
-├── exerciceSeach.txt → Fichier source avec tous les exercices
-└── README.md         → Ce fichier
+├── 📄 index.html           → Page principale (exercices + corrections)
+├── 📁 css/
+│   └── styles.css          → Design du site (couleurs, polices, responsive…)
+├── 📁 js/
+│   └── script.js           → Interactivité (modales, corrections cachées…)
+├── 📄 exerciceSeach.txt    → Fichier source avec tous les exercices
+└── 📄 README.md            → Ce fichier
 ```
 
 ---
@@ -102,4 +104,4 @@ Tout le monde peut participer ! 🤝
 ## 📜 Licence
 Projet scolaire — partage libre entre camarades. Tu peux l'utiliser, le modifier ou l'améliorer.
 
-Bonne progression ! 💪📚 
+Bonne progression ! 💪📚
