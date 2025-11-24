@@ -1,0 +1,219 @@
+/* Importation des polices */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=MonoLisa&family=Anonymous+Pro:wght@400;700&display=swap');
+
+/* Variables CSS */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --light-color: #ecf0f1;
+    --dark-color: #2c3e50;
+    --code-bg: #1e1e1e;
+    /* Changé en noir */
+    --code-text: #f8f8f2;
+    /* Texte clair pour contraste */
+    --border-color: #ddd;
+    --success-color: #2ecc71;
+}
+
+/* Styles généraux */
+body {
+    font-family: 'MonoLisa', 'Anonymous Pro', monospace;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: var(--light-color);
+    margin: 0;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--primary-color);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+h1 {
+    text-align: center;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+/* Styles pour les exercices */
+.exercise {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--secondary-color);
+}
+
+.exercise h2 {
+    margin-top: 0;
+    color: var(--primary-color);
+    font-size: 1.7em;
+    /* Taille augmentée */
+}
+
+.exercise p {
+    font-size: 1.7em;
+    /* Taille augmentée pour les énoncés */
+    line-height: 1.4;
+    font-family: 'MonoLisa', 'Anonymous Pro', monospace;
+}
+
+/* Styles pour les boutons */
+.btn {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    transition: background-color 0.3s;
+    margin: 5px;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+}
+
+.btn-oui {
+    background-color: var(--success-color);
+}
+
+.btn-oui:hover {
+    background-color: #27ae60;
+}
+
+.btn-non {
+    background-color: var(--accent-color);
+}
+
+.btn-non:hover {
+    background-color: #c0392b;
+}
+
+/* Styles pour les zones de code */
+.code-block {
+    background-color: var(--code-bg);
+    /* Fond noir */
+    color: var(--code-text);
+    /* Texte clair */
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 15px;
+    margin: 15px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    line-height: 1.5;
+}
+
+/* Styles pour les messages */
+.message {
+    padding: 10px;
+    border-radius: 4px;
+    margin: 10px 0;
+}
+
+.message-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+/* Styles pour les corrections */
+.correction-content {
+    display: none;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed var(--border-color);
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .exercise {
+        padding: 15px;
+    }
+
+    .exercise p {
+        font-size: 1.1em;
+        /* Légèrement réduit sur mobile */
+    }
+
+    .code-block {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .modal-content {
+        width: 90%;
+        margin: 20% auto;
+    }
+}
