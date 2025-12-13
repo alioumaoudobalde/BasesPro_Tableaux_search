@@ -71,4 +71,37 @@ $(document).ready(function () {
       $("#verificationModal").fadeOut(300);
     }
   });
+
+ 
+(function () {
+    const btn = document.querySelector('.back-to-top');
+    if (!btn) return;
+    const SHOW_AFTER = 200;
+
+    const toggle = () => {
+        if (window.scrollY > SHOW_AFTER) btn.classList.add('visible');
+        else btn.classList.remove('visible');
+    };
+
+    // Initial state + listener
+    toggle();
+    window.addEventListener('scroll', toggle);
+
+    // Smooth scroll with fallback
+    btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if ('scrollBehavior' in document.documentElement.style) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            // fallback simple
+            let pos = window.pageYOffset;
+            const step = () => {
+                pos -= Math.max(10, pos / 10);
+                window.scrollTo(0, pos);
+                if (pos > 0) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        }
+    });
+})();
 });
